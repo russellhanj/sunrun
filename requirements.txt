@@ -1,0 +1,10 @@
+pandas
+numpy
+jupyterlab
+ipykernel
+matplotlib
+scikit-learn
+streamlit
+seaborn
+# Optional later if parquet export becomes useful:
+# pyarrow
