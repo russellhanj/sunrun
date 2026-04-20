@@ -8,7 +8,7 @@ import streamlit as st
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from app_utils import format_seconds_as_time, load_app_frame, render_note, render_page_header
+from app_utils import format_seconds_as_time, load_app_frame, render_note, render_page_header, render_table
 
 
 st.set_page_config(page_title="Demographic Insights", layout="wide")
@@ -58,11 +58,7 @@ table_col, chart_col = st.columns((1.2, 1))
 
 with table_col:
     st.subheader(f"Median Pace By Group: {selected_gender}")
-    st.dataframe(
-        summary[["gender", "age_group", "runners", "median_chip_time", "median_pace"]],
-        width="stretch",
-        hide_index=True,
-    )
+    render_table(summary[["gender", "age_group", "runners", "median_chip_time", "median_pace"]])
 
 with chart_col:
     st.subheader(f"Fastest {selected_gender} Groups")

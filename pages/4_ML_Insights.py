@@ -15,6 +15,7 @@ from app_utils import (
     load_cluster_results,
     render_note,
     render_page_header,
+    render_table,
 )
 
 
@@ -46,27 +47,17 @@ col1, col2 = st.columns(2)
 
 with col1:
     st.subheader("Logistic Regression Report")
-    st.dataframe(
-        log_report.round(3),
-        width="stretch",
-    )
+    render_table(log_report.round(3))
 
 with col2:
     st.subheader("Random Forest Report")
-    st.dataframe(
-        rf_report.round(3),
-        width="stretch",
-    )
+    render_table(rf_report.round(3))
 
 st.subheader("Performance-Only Clusters")
 performance_cluster_summary = performance_cluster_result["cluster_summary"].copy()
 performance_cluster_summary["median_chip_time"] = performance_cluster_summary["median_chip_time_sec"].map(format_seconds_as_time)
 performance_cluster_summary["median_pace"] = performance_cluster_summary["median_pace_sec_per_km"].map(format_seconds_as_time)
-st.dataframe(
-    performance_cluster_summary[["cluster", "runners", "median_chip_time", "median_pace", "median_percentile"]],
-    width="stretch",
-    hide_index=True,
-)
+render_table(performance_cluster_summary[["cluster", "runners", "median_chip_time", "median_pace", "median_percentile"]])
 
 st.caption(
     "This version clusters runners only by finish performance. It gives the cleanest fast, mid-pack, and slower grouping without mixing in demographic information."
@@ -93,7 +84,7 @@ st.subheader("Performance + Demographic Clusters")
 demographic_cluster_summary = demographic_cluster_result["cluster_summary"].copy()
 demographic_cluster_summary["median_chip_time"] = demographic_cluster_summary["median_chip_time_sec"].map(format_seconds_as_time)
 demographic_cluster_summary["median_pace"] = demographic_cluster_summary["median_pace_sec_per_km"].map(format_seconds_as_time)
-st.dataframe(
+render_table(
     demographic_cluster_summary[
         [
             "cluster",
@@ -104,9 +95,7 @@ st.dataframe(
             "top_gender",
             "top_age_group",
         ]
-    ],
-    width="stretch",
-    hide_index=True,
+    ]
 )
 
 st.caption(

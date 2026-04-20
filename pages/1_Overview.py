@@ -13,6 +13,7 @@ from app_utils import (
     load_app_frame,
     load_overview_tables,
     render_page_header,
+    render_table,
 )
 
 
@@ -47,15 +48,7 @@ with chart_col:
 
 with table_col:
     st.subheader("Percentile Benchmarks")
-    st.dataframe(
-        percentile_table[["top_percentile", "chip_time_label", "pace_label"]],
-        width="stretch",
-        hide_index=True,
-    )
+    render_table(percentile_table[["top_percentile", "chip_time_label", "pace_label"]])
 
 st.subheader("Top-Rank Benchmarks")
-st.dataframe(
-    rank_table[["target_rank", "chip_time_label", "pace_label"]],
-    width="stretch",
-    hide_index=True,
-)
+render_table(rank_table[["target_rank", "chip_time_label", "pace_label"]])

@@ -108,7 +108,19 @@ APP_CSS = """
     div[data-testid="stDataFrame"] {
         border-radius: 18px;
         overflow: hidden;
-        border: 1px solid rgba(93, 68, 47, 0.08);
+        border: none;
+        box-shadow: 0 0 0 1px rgba(93, 68, 47, 0.08);
+        background: rgba(255, 251, 245, 0.92);
+    }
+    div[data-testid="stDataFrame"] [data-testid="stDataFrameResizable"] {
+        border: none !important;
+    }
+    div[data-testid="stDataFrame"] [data-testid="stDataFrameGlideDataEditor"] {
+        border: none !important;
+        box-shadow: none !important;
+    }
+    div[data-testid="stDataFrame"] [role="grid"] {
+        border: none !important;
     }
     .sr-card {
         padding: 1.05rem 1.15rem;
@@ -201,3 +213,7 @@ def render_info_card(title: str, body: str) -> None:
         """,
         unsafe_allow_html=True,
     )
+
+
+def render_table(frame: pd.DataFrame) -> None:
+    st.table(frame.reset_index(drop=True))

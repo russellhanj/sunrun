@@ -9,7 +9,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from app_utils import age_group_options, format_percent, load_app_frame, render_note, render_page_header
+from app_utils import age_group_options, format_percent, load_app_frame, render_note, render_page_header, render_table
 from sunrun import benchmark_lookup, percentile_benchmarks
 
 
@@ -68,34 +68,28 @@ detail_cols = st.columns(2)
 
 with detail_cols[0]:
     st.subheader("Your Result Snapshot")
-    st.dataframe(
+    render_table(
         pd.DataFrame(
             [
                 {
-                    "metric": "Gender Rank",
-                    "value": f"{int(lookup['sex_rank']):,} / {int(lookup['sex_total']):,}",
+                    "Metric": "Gender Rank",
+                    "Value": f"{int(lookup['sex_rank']):,} / {int(lookup['sex_total']):,}",
                 },
                 {
-                    "metric": "Category Rank",
-                    "value": f"{int(lookup['category_rank']):,} / {int(lookup['category_total']):,}",
+                    "Metric": "Category Rank",
+                    "Value": f"{int(lookup['category_rank']):,} / {int(lookup['category_total']):,}",
                 },
                 {
-                    "metric": "Comparison Group",
-                    "value": f"{lookup['gender']} {lookup['age_group']}",
+                    "Metric": "Comparison Group",
+                    "Value": f"{lookup['gender']} {lookup['age_group']}",
                 },
             ]
-        ),
-        width="stretch",
-        hide_index=True,
+        )
     )
 
 with detail_cols[1]:
     st.subheader("Field Benchmarks")
-    st.dataframe(
-        benchmarks[["top_percentile", "chip_time_label", "pace_label"]],
-        width="stretch",
-        hide_index=True,
-    )
+    render_table(benchmarks[["top_percentile", "chip_time_label", "pace_label"]])
 
 nearest_benchmark = benchmarks.loc[benchmarks["chip_time_sec"].sub(chip_time_sec).abs().idxmin()]
 st.success(
