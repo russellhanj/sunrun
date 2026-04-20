@@ -43,7 +43,7 @@ lookup = benchmark_lookup(frame, chip_time_sec, gender=gender, age_group=age_gro
 benchmarks = percentile_benchmarks(frame)
 
 render_note(
-    "This page is designed for casual runners first. Instead of technical language, it translates a finish time into plain-English placement context."
+    "Enter your finish time to see how it compares with the rest of the field, including your likely overall standing and where you would place within your gender and age group."
 )
 
 top_metrics = st.columns(2)
